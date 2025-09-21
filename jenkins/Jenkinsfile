@@ -1,29 +1,12 @@
 pipeline {
     agent any
+    parameters {
+        choice(name: 'azRegion', choices: ['EU-WEST-2A', 'EU-WEST-2B', 'EU-WEST-2C'], description: 'Azure Region to Deploy')
+    }
     stages {
-        stage('Build') {
+        stage('Region') {
             steps {
-                sh 'mvn -B -DskipTests clean package'
-            }
-        }
-        stage('Test') {
-            steps {
-                sh 'mvn test'
-            }
-            post {
-                always {
-                    junit 'target/surefire-reports/*.xml'
-                }
-            }
-        }
-        stage('Deliver') {
-            steps {
-                sh './jenkins/scripts/deliver.sh'
-            }
-        }
-        stage('Complete') {
-            steps {
-                echo 'Job Completed successfully!'
+                echo "Region: ${params.azRegion}"
             }
         }
     }
